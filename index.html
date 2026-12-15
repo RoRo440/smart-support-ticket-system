@@ -145,10 +145,50 @@
                 </div>
             </section>
 
-            <section id="reports" class="content-section">
-                <h2>Reports & Analytics</h2>
-                <p>Support performance reports will appear here.</p>
-            </section>
+           
+<section id="reports" class="content-section">
+    <h2>Reports & Analytics</h2>
+    <p>IT Support Performance Overview</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Tickets</h3>
+            <p id="reportTotal">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Open Tickets</h3>
+            <p id="reportOpen">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved Tickets</h3>
+            <p id="reportResolved">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Overdue Tickets</h3>
+            <p id="reportOverdue">0</p>
+        </div>
+    </div>
+
+    <h3 style="margin-top: 30px;">Department Performance</h3>
+
+    <div id="departmentReports" style="margin-top: 20px;">
+        <p>Department statistics will appear here.</p>
+    </div>
+
+    <h3 style="margin-top: 30px;">Resolution Rate</h3>
+
+    <div style="background: #e2e8f0; height: 18px; border-radius: 20px; overflow: hidden; margin-top: 15px;">
+        <div id="resolutionBar"
+             style="width: 0%; height: 100%; background: #16a34a;">
+        </div>
+    </div>
+
+    <p id="resolutionText" style="margin-top: 10px;">0% Resolved</p>
+</section>
+
 
             <footer>
                 <p>Smart Support | Intelligent IT Ticketing System</p>
