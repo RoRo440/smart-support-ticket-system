@@ -79,6 +79,40 @@
             </section>
 
             <section id="tickets" class="content-section">
+           
+<div class="ticket-filters">
+
+    <input
+        type="text"
+        id="ticketSearch"
+        placeholder="Search by ID, employee or subject..."
+    >
+
+    <select id="statusFilter">
+        <option value="All">All Statuses</option>
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+
+    <select id="priorityFilter">
+        <option value="All">All Priorities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+    </select>
+
+    <select id="departmentFilter">
+        <option value="All">All Departments</option>
+        <option value="Network Support">Network Support</option>
+        <option value="Maintenance">Maintenance</option>
+        <option value="Technical Support">Technical Support</option>
+        <option value="Systems Support">Systems Support</option>
+    </select>
+
+</div>
+
                 <h2>Recent Tickets</h2>
                 <div class="table-container">
                     <table>
