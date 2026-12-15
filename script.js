@@ -520,3 +520,54 @@ document.getElementById("departmentFilter").addEventListener("change", renderTic
 renderApp();
 // Refresh SLA information periodically
 setInterval(renderApp, 60000);
+// Export tickets to CSV
+function exportTicketsCSV() {
+
+    if (tickets.length === 0) {
+        alert("No tickets available to export.");
+        return;
+    }
+
+    const headers = [
+        "Ticket ID",
+        "Employee",
+        "Subject",
+        "Description",
+        "Department",
+        "Priority",
+        "Status",
+        "Created Date",
+        "SLA Deadline"
+    ];
+
+    const rows = tickets.map(ticket => [
+        ticket.id,
+        ticket.employee,
+        ticket.subject,
+        ticket.description,
+        ticket.department,
+        ticket.priority,
+        ticket.status,
+        ticket.createdAt,
+        ticket.deadline
+    ]);
+
+    const csvContent = [headers, ...rows]
+        .map(row => row.map(value =>
+            `"${String(value ?? "").replace(/"/g, '""')}"`
+        ).join(","))
+        .join("\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Smart-Support-Tickets.csv";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
