@@ -297,12 +297,83 @@ document.getElementById("ticketForm").addEventListener("submit", function(event)
     alert("Ticket created successfully!\nAssigned Department: " + department);
 });
 
+
+// Generate Reports & Analytics
+function updateReports() {
+    const total = tickets.length;
+
+    const open = tickets.filter(ticket =>
+        ticket.status === "Open" ||
+        ticket.status === "In Progress"
+    ).length;
+
+    const resolved = tickets.filter(ticket =>
+        ticket.status === "Resolved"
+    ).length;
+
+    const overdue = tickets.filter(ticket =>
+        ticket.status !== "Resolved" &&
+        getDeadline(ticket) < Date.now()
+    ).length;
+
+    // Update report statistics
+    document.getElementById("reportTotal").textContent = total;
+    document.getElementById("reportOpen").textContent = open;
+    document.getElementById("reportResolved").textContent = resolved;
+    document.getElementById("reportOverdue").textContent = overdue;
+
+    // Calculate resolution rate
+    const resolutionRate = total > 0
+        ? Math.round((resolved / total) * 100)
+        : 0;
+
+    document.getElementById("resolutionBar").style.width =
+        resolutionRate + "%";
+
+    document.getElementById("resolutionText").textContent =
+        resolutionRate + "% Resolved";
+
+    // Department performance
+    const departments = [
+        "Network Support",
+        "Maintenance",
+        "Technical Support",
+        "Systems Support"
+    ];
+
+    const reportContainer =
+        document.getElementById("departmentReports");
+
+    reportContainer.innerHTML = departments.map(department => {
+        const count = tickets.filter(ticket =>
+            ticket.department === department
+        ).length;
+
+        return `
+            <div style="
+                padding: 15px;
+                margin-bottom: 10px;
+                background: #f8fafc;
+                border: 1px solid #e2e8f0;
+                border-radius: 8px;
+                display: flex;
+                justify-content: space-between;
+            ">
+                <strong>${escapeHTML(department)}</strong>
+                <span>${count} Tickets</span>
+            </div>
+        `;
+    }).join("");
+}
+
 // Refresh all dashboard sections
 function renderApp() {
     updateDashboard();
     renderTickets();
     renderSLAAlerts();
+    updateReports();
 }
+
 
 // Start the system
 renderApp();
