@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Support | IT Helpdesk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>Smart Support</h2>
+                <p>IT Helpdesk System</p>
+            </div>
+
+            <nav>
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#tickets">All Tickets</a>
+                <a href="#create-ticket">Create Ticket</a>
+                <a href="#departments">Departments</a>
+                <a href="#sla">SLA Monitoring</a>
+                <a href="#reports">Reports</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Admin Panel</p>
+                <span>System Administrator</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to Smart Support Management</p>
+                </div>
+                <div class="admin-profile">
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section id="dashboard" class="dashboard-section">
+
+                <div class="section-heading">
+                    <h2>Overview</h2>
+                    <p>IT Support Performance Summary</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <h3>Total Tickets</h3>
+                        <p id="totalTickets">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Open Tickets</h3>
+                        <p id="openTickets">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Resolved Tickets</h3>
+                        <p id="resolvedTickets">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Overdue Tickets</h3>
+                        <p id="overdueTickets">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section id="tickets" class="content-section">
+                <h2>Recent Tickets</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Subject</th>
+                                <th>Department</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>SLA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ticketTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="create-ticket" class="content-section">
+                <h2>Create New Ticket</h2>
+
+                <form id="ticketForm">
+
+                    <label for="employeeName">Employee Name</label>
+                    <input type="text" id="employeeName"
+                        placeholder="Enter employee name" required>
+
+                    <label for="ticketSubject">Ticket Subject</label>
+                    <input type="text" id="ticketSubject"
+                        placeholder="Enter issue subject" required>
+
+                    <label for="ticketDescription">Issue Description</label>
+                    <textarea id="ticketDescription"
+                        placeholder="Describe the problem" required></textarea>
+
+                    <label for="ticketPriority">Priority</label>
+                    <select id="ticketPriority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+
+                    <button type="submit">Submit Ticket</button>
+
+                </form>
+            </section>
+
+            <section id="departments" class="content-section">
+                <h2>Departments</h2>
+                <div class="department-grid">
+                    <div class="department-card">Network Support</div>
+                    <div class="department-card">Maintenance</div>
+                    <div class="department-card">Technical Support</div>
+                    <div class="department-card">Systems Support</div>
+                </div>
+            </section>
+
+            <section id="sla" class="content-section">
+                <h2>SLA Monitoring</h2>
+                <div id="slaAlerts">
+                    <p>No SLA alerts currently.</p>
+                </div>
+            </section>
+
+            <section id="reports" class="content-section">
+                <h2>Reports & Analytics</h2>
+                <p>Support performance reports will appear here.</p>
+            </section>
+
+            <footer>
+                <p>Smart Support | Intelligent IT Ticketing System</p>
+                <p>Portfolio Demo Project</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
