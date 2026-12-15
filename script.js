@@ -173,7 +173,74 @@ function updateDashboard() {
 
 // Display tickets in the table
 
+
 function renderTickets() {
+    const tableBody = document.getElementById("ticketTableBody");
+
+    const search = document.getElementById("ticketSearch").value.trim().toLowerCase();
+    const status = document.getElementById("statusFilter").value;
+    const priority = document.getElementById("priorityFilter").value;
+    const department = document.getElementById("departmentFilter").value;
+
+    const filteredTickets = tickets.filter(ticket => {
+        const matchesSearch =
+            ticket.id.toLowerCase().includes(search) ||
+            ticket.employee.toLowerCase().includes(search) ||
+            ticket.subject.toLowerCase().includes(search);
+
+        const matchesStatus =
+            status === "All" || ticket.status === status;
+
+        const matchesPriority =
+            priority === "All" || ticket.priority === priority;
+
+        const matchesDepartment =
+            department === "All" || ticket.department === department;
+
+        return matchesSearch &&
+            matchesStatus &&
+            matchesPriority &&
+            matchesDepartment;
+    });
+
+    if (filteredTickets.length === 0) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="6">No matching tickets found.</td>
+            </tr>
+        `;
+        return;
+    }
+
+    tableBody.innerHTML = filteredTickets.map(ticket => {
+        const remaining = getRemainingTime(ticket);
+
+        return `
+            <tr>
+                <td>${escapeHTML(ticket.id)}</td>
+                <td>
+                    <strong>${escapeHTML(ticket.subject)}</strong>
+                    <br>
+                    <small>${escapeHTML(ticket.employee)}</small>
+                </td>
+                <td>${escapeHTML(ticket.department)}</td>
+                <td>${escapeHTML(ticket.priority)}</td>
+                <td>
+                    <select
+                        onchange="updateTicketStatus('${escapeHTML(ticket.id)}', this.value)"
+                        aria-label="Update ticket status"
+                    >
+                        <option value="Open" ${ticket.status === "Open" ? "selected" : ""}>Open</option>
+                        <option value="In Progress" ${ticket.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                        <option value="Resolved" ${ticket.status === "Resolved" ? "selected" : ""}>Resolved</option>
+                    </select>
+                </td>
+                <td>${escapeHTML(remaining)}</td>
+            </tr>
+        `;
+    }).join("");
+}
+
     const tableBody = document.getElementById("ticketTableBody");
 
     const search = document.getElementById("ticketSearch").value.trim().toLowerCase();
